@@ -46,8 +46,10 @@ body{font-family:var(--fs);
   position:sticky;top:0;z-index:200;overflow:hidden;}
 .hdr-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;position:relative;z-index:2;}
 .wmark-wrap{display:flex;flex-direction:column;gap:5px;}
-.wmark-img{height:26px;width:auto;max-width:100px;display:block;}
+.wmark-img{height:26px;width:auto;max-width:none;display:block;align-self:flex-start;}
 .tagline{font-size:11px;font-weight:600;color:rgba(255,250,235,0.62);letter-spacing:1.4px;text-transform:uppercase;font-family:var(--fs);}
+.hdr-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;}
+.upd{font-size:10.5px;font-weight:500;color:rgba(255,250,235,0.62);letter-spacing:.3px;white-space:nowrap;}
 .total-badge{background:rgba(255,250,235,0.14);border:1px solid rgba(255,250,235,0.22);
   color:var(--cream);font-size:11px;font-weight:600;padding:5px 13px;border-radius:20px;flex-shrink:0;margin-top:2px;}
 .s-wrap{position:relative;margin-bottom:10px;z-index:2;}
@@ -336,6 +338,68 @@ mark{background:rgba(164,89,156,0.14);color:var(--plum);border-radius:2px;paddin
 .tt-sw-line::after{content:'';position:absolute;left:50%;top:50%;
   width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;
   background:#fff;border:1.4px solid var(--c);box-sizing:content-box;}
+
+/* ── Dashboard Tab (2026-11-22) ── */
+.db-panel{padding:16px 14px 28px;position:relative;}
+.db-filt{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.db-frow{display:flex;align-items:center;gap:10px;min-width:0;}
+.db-flbl{font-size:10.5px;font-weight:700;color:var(--text3);letter-spacing:.6px;min-width:38px;flex-shrink:0;}
+.db-lede{background:linear-gradient(90deg,#58184F 0%,#72256B 26%,#105742 62%,#6CA07A 100%);color:var(--cream);
+  border-radius:var(--r);padding:14px 16px;font-size:13.5px;line-height:1.7;margin-bottom:12px;}
+.db-lede b{background:rgba(255,250,235,0.16);border-radius:4px;padding:0 5px;font-weight:700;font-variant-numeric:tabular-nums;}
+.db-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px;}
+.db-kpi{background:var(--white);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:13px 14px;min-width:0;}
+.db-kpi-l{font-size:11px;font-weight:700;color:var(--pine);margin-bottom:6px;}
+.db-kpi-v{font-size:26px;font-weight:800;color:var(--plum);line-height:1.05;font-variant-numeric:tabular-nums;}
+.db-kpi-v small{font-size:12px;font-weight:600;color:var(--text3);margin-left:2px;}
+.db-kpi-s{font-size:11px;color:var(--text2);margin-top:6px;line-height:1.5;font-variant-numeric:tabular-nums;}
+.db-kpi-s b{color:var(--text);}
+.db-kpi.warn .db-kpi-l,.db-kpi.warn .db-kpi-v{color:var(--danger);}
+.db-kpi.warn{background:linear-gradient(var(--danger-light),var(--danger-light)),var(--white);}
+.db-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;margin-bottom:12px;}
+.db-grid>.stat-card{margin-bottom:0;}
+.db-card-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.db-card-t{font-size:13.5px;font-weight:800;color:var(--plum);}
+.db-card-n{font-size:11px;color:var(--text3);}
+.db-chart{position:relative;}
+.db-chart svg{display:block;width:100%;height:auto;overflow:visible;}
+.db-tip{position:absolute;z-index:20;pointer-events:none;background:#fff;border:1px solid var(--border-p);
+  box-shadow:var(--shadow-lift);border-radius:9px;padding:8px 10px;font-size:11.5px;min-width:140px;display:none;}
+.db-tip-h{font-weight:800;color:var(--text);margin-bottom:4px;}
+.db-tip-r{display:flex;justify-content:space-between;gap:12px;color:var(--text2);font-variant-numeric:tabular-nums;}
+.db-tip-r b{color:var(--text);}
+.db-leg{display:flex;flex-wrap:wrap;gap:5px 13px;margin-top:8px;font-size:11px;color:var(--text2);}
+.db-leg span{display:inline-flex;align-items:center;gap:5px;}
+.db-leg b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums;}
+.db-leg i{width:10px;height:10px;border-radius:2px;display:inline-block;}
+.db-bars{display:flex;flex-direction:column;gap:7px;}
+.db-bar{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr) 3.4rem;gap:10px;align-items:center;font-size:12px;}
+.db-bar-l{min-width:0;line-height:1.3;}
+.db-bar-l div{font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.db-bar-l small{color:var(--text3);font-size:10.5px;}
+.db-bar-t{height:14px;display:flex;border-radius:3px;overflow:hidden;background:rgba(114,37,107,0.04);}
+.db-bar-t i{display:block;height:100%;}
+.db-bar-v{text-align:right;font-weight:800;font-family:var(--fs-mono);font-size:12px;color:var(--text);line-height:1.2;}
+.db-bar-v small,.db-pct{display:block;font-family:var(--fs);font-size:10px;font-weight:600;color:var(--text3);}
+.db-tbl .db-pct{margin-top:1px;}
+.db-empty{padding:20px 0;color:var(--text3);font-size:12px;}
+.db-tw{overflow-x:auto;}
+.db-tbl{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;}
+.db-tbl th{text-align:left;font-size:10px;font-weight:800;color:var(--pine);letter-spacing:.6px;padding:7px 8px;
+  border-bottom:2px solid var(--border-p);white-space:nowrap;}
+.db-tbl td{padding:8px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;}
+.db-tbl tr:hover td{background:var(--plum-light);}
+.db-tbl .n{text-align:right;}
+.db-tbl td.w{min-width:8.5rem;}
+.db-pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid currentColor;white-space:nowrap;}
+.db-pill.bad{color:var(--danger);background:var(--danger-light);}
+.db-pill.warn{color:var(--amber);background:var(--amber-light);}
+.db-more{margin-top:10px;padding:6px 14px;border-radius:20px;border:1px solid var(--border-p);background:var(--white);
+  color:var(--plum);font:inherit;font-size:12px;font-weight:700;cursor:pointer;}
+.db-foot{margin-top:6px;font-size:11.5px;color:var(--text2);}
+.db-foot summary{cursor:pointer;color:var(--text3);font-weight:600;}
+.db-foot ul{margin:8px 0 0 1.1rem;line-height:1.75;}
+@media(max-width:520px){.db-bar{grid-template-columns:minmax(0,7.2rem) minmax(0,1fr) 3rem;}.db-kpi-v{font-size:23px;}}
 </style>
 </head>
 <body>
@@ -347,7 +411,10 @@ mark{background:rgba(164,89,156,0.14);color:var(--plum);border-radius:2px;paddin
       <img class="wmark-img" src="data:image/png;base64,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" alt="Vantive">
       <span class="tagline">DJ Service &nbsp;·&nbsp; WO Log</span>
     </div>
-    <span class="total-badge" id="totalBadge">— WOs</span>
+    <div class="hdr-right">
+      <span class="total-badge" id="totalBadge">— WOs</span>
+      <span class="upd" id="updDate">Updated 2026 Dec 01</span>
+    </div>
   </div>
   <div class="s-wrap">
     <svg class="s-ico" width="18" height="18" viewBox="0 0 24 24" fill="none"
@@ -428,6 +495,11 @@ mark{background:rgba(164,89,156,0.14);color:var(--plum);border-radius:2px;paddin
   <div class="cust-panel" id="custPanelInner"></div>
 </div>
 
+<!-- Dashboard Tab -->
+<div class="tab-panel" id="dashPanel">
+  <div class="db-panel" id="dashPanelInner"></div>
+</div>
+
 <!-- Bottom Nav -->
 <nav class="bnav">
   <button class="bnav-item on" onclick="switchTab('search',this)">
@@ -451,6 +523,13 @@ mark{background:rgba(164,89,156,0.14);color:var(--plum);border-radius:2px;paddin
       <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
     </svg>
     <span class="bnav-label">Customer</span>
+  </button>
+  <button class="bnav-item" onclick="switchTab('dashboard',this)">
+    <svg class="bnav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/>
+      <rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>
+    </svg>
+    <span class="bnav-label">Dashboard</span>
   </button>
 </nav>
 
@@ -1633,6 +1712,102 @@ var WO=[
 {dt:"2026-10-30 17:09:06",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"박영선내과",typ:"repair",dev:"ak98",fault:"#0505 018 005 026",mode:"setup",note:"s/n 21858",sn:"21858",wo:"4128337"},
 {dt:"2026-11-02 16:18:22",sender:"윤성효부장님",acc:"윤성효",time:"11:00",acct:"엄재호내과",typ:"Repair",dev:"AK98",fault:"# External leak",mode:"Disinfection",note:"AK053469",sn:"AK053469",wo:"4129146"},
 {dt:"2026-11-02 16:20:10",sender:"윤성효부장님",acc:"윤성효",time:"11:00",acct:"엄재호내과",typ:"Repair",dev:"AK98",fault:"# 0511 088 129 027",mode:"setup",note:"AK055818",sn:"AK055818",wo:"4129147"},
+{dt:"2026-11-03 14:00:00",sender:"윤성효부장님",acc:"윤성효",time:"08:00",acct:"서연석내과",typ:"Repair",dev:"AK98",fault:"# 0511 088 066 027",mode:"setup",note:"21627",sn:"21627",wo:"4132985"},
+{dt:"2026-11-03 14:01:00",sender:"윤성효부장님",acc:"윤성효",time:"08:00",acct:"서연석내과",typ:"Repair",dev:"AK98",fault:"# 0511 088 130 029",mode:"setup",note:"AK055670",sn:"AK055670",wo:"4132990"},
+{dt:"2026-11-05 15:49:00",sender:"윤성효부장님",acc:"윤성효",time:"12:30",acct:"청주의료원",typ:"Repair",dev:"Artis physio",fault:"# External leak",mode:"Disinfection",note:"FX025499",sn:"FX025499",wo:"4145534"},
+{dt:"2026-11-05 15:50:00",sender:"윤성효부장님",acc:"윤성효",time:"n/a",acct:"청주의료원",typ:"Fch",dev:"CWP64",fault:"Customer requested Filter(5micro)replacement",mode:"n/a",note:"s/n: 6100467",sn:"6100467",wo:"4145537"},
+{dt:"2026-11-05 16:07:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"서산조은내과",typ:"Repair",dev:"AK98",fault:"# 557 Heparin test failure",mode:"setup",note:"s/n AK062767",sn:"AK062767",wo:"4145559"},
+{dt:"2026-11-06 14:11:00",sender:"윤성효부장님",acc:"윤성효",time:"08:30",acct:"최지욱내과",typ:"Repair",dev:"Artis physio",fault:"# 469 error",mode:"setup",note:"FX031397",sn:"FX031397",wo:"4150314"},
+{dt:"2026-11-06 14:13:00",sender:"윤성효부장님",acc:"윤성효",time:"12:00",acct:"충북대병원",typ:"Repair",dev:"Artis physio",fault:"# 359 error",mode:"setup",note:"FX031420",sn:"FX031420",wo:"4150316"},
+{dt:"2026-11-06 15:50:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"이화병원",typ:"Fch",dev:"CWP66",fault:"Customer requested Filter(5micro)replacement",mode:"n/a",note:"s/n: 61015190",sn:"61015190",wo:"4150433"},
+{dt:"2026-11-06 15:52:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"이화병원",typ:"repair",dev:"AK98",fault:"#unstable conductivity",mode:"disinfection",note:"s/n AK067231",sn:"AK067231",wo:"4150434"},
+{dt:"2026-11-06 16:19:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"남궁요양병원",typ:"repair",dev:"AK98",fault:"#0511 088 130 029",mode:"setup",note:"s/n AK055267",sn:"AK055267",wo:"4150466"},
+{dt:"2026-11-07 18:44:00",sender:"윤성효부장님",acc:"윤성효",time:"08:00",acct:"충북대병원",typ:"Repair",dev:"AK98",fault:"# 545 alarm",mode:"Disinfection",note:"28449",sn:"28449"},
+{dt:"2026-11-07 18:46:00",sender:"윤성효부장님",acc:"윤성효",time:"11:00",acct:"청주의료원",typ:"Repair",dev:"Artis physio",fault:"# 668 error",mode:"setup",note:"FX025506",sn:"FX025506"},
+{dt:"2026-11-07 18:47:00",sender:"윤성효부장님",acc:"윤성효",time:"12:00",acct:"충북대병원",typ:"Repair",dev:"AK98",fault:"# Unstable conductivity",mode:"setup",note:"27056",sn:"27056"},
+{dt:"2026-11-07 18:48:00",sender:"윤성효부장님",acc:"윤성효",time:"n/a",acct:"충북대병원",typ:"Fch",dev:"CWP66",fault:"Customer requested Filter(5micro)replacement",mode:"n/a",note:"s/n: 600793",sn:"600793"},
+{dt:"2026-11-09 15:41:00",sender:"윤성효부장님",acc:"윤성효",time:"n/a",acct:"엄재호내과",typ:"Fch",dev:"CWP64",fault:"Customer requested water Quality test",mode:"n/a",note:"s/n: 6101626",sn:"6101626",wo:"4158567"},
+{dt:"2026-11-09 16:22:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"박영선내과",typ:"repair",dev:"AK98",fault:"# #545 alarm",mode:"disinfection",note:"s/n  AK065606",sn:"AK065606",wo:"4158623"},
+{dt:"2026-11-10 11:50:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044154, FX044155, FX044297, FX044298, FX044299, FX044317, FX044319, FX044320, FX044321, FX044322, FX044324, FX044325, FX044326, FX044327, FX044328, FX045240",sn:"FX044154",wo:"3974798"},
+{dt:"2026-11-10 11:50:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044154, FX044155, FX044297, FX044298, FX044299, FX044317, FX044319, FX044320, FX044321, FX044322, FX044324, FX044325, FX044326, FX044327, FX044328, FX045240",sn:"FX044155",wo:"3974799"},
+{dt:"2026-11-10 11:50:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044154, FX044155, FX044297, FX044298, FX044299, FX044317, FX044319, FX044320, FX044321, FX044322, FX044324, FX044325, FX044326, FX044327, FX044328, FX045240",sn:"FX044297",wo:"3974801"},
+{dt:"2026-11-10 11:50:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044154, FX044155, FX044297, FX044298, FX044299, FX044317, FX044319, FX044320, FX044321, FX044322, FX044324, FX044325, FX044326, FX044327, FX044328, FX045240",sn:"FX044298",wo:"3974802"},
+{dt:"2026-11-10 11:50:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044154, FX044155, FX044297, FX044298, FX044299, FX044317, FX044319, FX044320, FX044321, FX044322, FX044324, FX044325, FX044326, FX044327, FX044328, FX045240",sn:"FX044299",wo:"3974803"},
+{dt:"2026-11-10 11:50:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044154, FX044155, FX044297, FX044298, FX044299, FX044317, FX044319, FX044320, FX044321, FX044322, FX044324, FX044325, FX044326, FX044327, FX044328, FX045240",sn:"FX044317",wo:"3974805"},
+{dt:"2026-11-10 11:50:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044154, FX044155, FX044297, FX044298, FX044299, FX044317, FX044319, FX044320, FX044321, FX044322, FX044324, FX044325, FX044326, FX044327, FX044328, FX045240",sn:"FX044319",wo:"3974806"},
+{dt:"2026-11-10 11:50:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044154, FX044155, FX044297, FX044298, FX044299, FX044317, FX044319, FX044320, FX044321, FX044322, FX044324, FX044325, FX044326, FX044327, FX044328, FX045240",sn:"FX044320",wo:"3974807"},
+{dt:"2026-11-10 11:50:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044154, FX044155, FX044297, FX044298, FX044299, FX044317, FX044319, FX044320, FX044321, FX044322, FX044324, FX044325, FX044326, FX044327, FX044328, FX045240",sn:"FX044321",wo:"3974808"},
+{dt:"2026-11-10 11:50:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044154, FX044155, FX044297, FX044298, FX044299, FX044317, FX044319, FX044320, FX044321, FX044322, FX044324, FX044325, FX044326, FX044327, FX044328, FX045240",sn:"FX044322",wo:"3974809"},
+{dt:"2026-11-10 11:50:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044154, FX044155, FX044297, FX044298, FX044299, FX044317, FX044319, FX044320, FX044321, FX044322, FX044324, FX044325, FX044326, FX044327, FX044328, FX045240",sn:"FX044324",wo:"3974810"},
+{dt:"2026-11-10 11:50:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044154, FX044155, FX044297, FX044298, FX044299, FX044317, FX044319, FX044320, FX044321, FX044322, FX044324, FX044325, FX044326, FX044327, FX044328, FX045240",sn:"FX044325",wo:"3974811"},
+{dt:"2026-11-10 11:50:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044154, FX044155, FX044297, FX044298, FX044299, FX044317, FX044319, FX044320, FX044321, FX044322, FX044324, FX044325, FX044326, FX044327, FX044328, FX045240",sn:"FX044326",wo:"3974812"},
+{dt:"2026-11-10 11:50:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044154, FX044155, FX044297, FX044298, FX044299, FX044317, FX044319, FX044320, FX044321, FX044322, FX044324, FX044325, FX044326, FX044327, FX044328, FX045240",sn:"FX044327",wo:"3974813"},
+{dt:"2026-11-10 11:50:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044154, FX044155, FX044297, FX044298, FX044299, FX044317, FX044319, FX044320, FX044321, FX044322, FX044324, FX044325, FX044326, FX044327, FX044328, FX045240",sn:"FX044328",wo:"3974814"},
+{dt:"2026-11-10 11:50:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044154, FX044155, FX044297, FX044298, FX044299, FX044317, FX044319, FX044320, FX044321, FX044322, FX044324, FX044325, FX044326, FX044327, FX044328, FX045240",sn:"FX045240",wo:"4154413"},
+{dt:"2026-11-10 13:06:00",sender:"윤성효부장님",acc:"윤성효",time:"n/a",acct:"단국대병원",typ:"Fch",dev:"CWP66",fault:"Customer requested water Quality test",mode:"n/a",note:"s/n: 61015224",sn:"61015224",wo:"4162330"},
+{dt:"2026-11-10 13:07:00",sender:"윤성효부장님",acc:"윤성효",time:"07:30",acct:"단국대병원",typ:"Repair",dev:"Prismaflex",fault:"# scale test failure",mode:"setup",note:"PA34730",sn:"PA34730",wo:"4162334"},
+{dt:"2026-11-10 13:08:00",sender:"윤성효부장님",acc:"윤성효",time:"n/a",acct:"서연석내과",typ:"Fch",dev:"CWP66",fault:"Customer requested CWP Disinfection",mode:"n/a",note:"s/n: 600996",sn:"600996",wo:"4162338"},
+{dt:"2026-11-10 13:10:00",sender:"윤성효부장님",acc:"윤성효",time:"08:00",acct:"서연석내과",typ:"Repair",dev:"AK98",fault:"# 0511 088 130 029",mode:"setup",note:"AK055765",sn:"AK055765",wo:"4162339"},
+{dt:"2026-11-10 13:11:00",sender:"윤성효부장님",acc:"윤성효",time:"n/a",acct:"충북대병원",typ:"Fch",dev:"AK98",fault:"Customer requested ultrafilter replacement",mode:"n/a",note:"28454",sn:"28454",wo:"4162343"},
+{dt:"2026-11-11 14:06:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"남궁요양병원",typ:"repair",dev:"AK98",fault:"#0511 088 136 025",mode:"setup",note:"s/n AK055272",sn:"AK055272",wo:"4167281"},
+{dt:"2026-11-13 13:24:00",sender:"윤성효부장님",acc:"윤성효",time:"07:30",acct:"단국대병원",typ:"Repair",dev:"Artis physio",fault:"# 470 error",mode:"setup",note:"FX031452",sn:"FX031452"},
+{dt:"2026-11-13 13:25:00",sender:"윤성효부장님",acc:"윤성효",time:"10:00",acct:"충북대병원",typ:"Repair",dev:"Prismaflex",fault:"# Pressure zero test failure",mode:"setup",note:"PA34844",sn:"PA34844"},
+{dt:"2026-11-17 12:24:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"서산조은내과",typ:"repair",dev:"ak98",fault:"#503 battery failure",mode:"setup",note:"s/n AK064646, AK061509",sn:"AK064646",wo:"4188524"},
+{dt:"2026-11-17 12:24:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"서산조은내과",typ:"repair",dev:"ak98",fault:"#503 battery failure",mode:"setup",note:"s/n AK064646, AK061509",sn:"AK061509",wo:"4188525"},
+{dt:"2026-11-17 15:39:00",sender:"윤성효부장님",acc:"윤성효",time:"08:00",acct:"효성병원",typ:"Repair",dev:"AK98",fault:"# 548 error",mode:"setup",note:"AK078377",sn:"AK078377",wo:"4188702"},
+{dt:"2026-11-18 10:11:00",sender:"윤성효부장님",acc:"윤성효",time:"08:00",acct:"대전지점",typ:"Fch",dev:"Prismaflex",fault:"pressure calibration",mode:"setup",note:"PA11902",sn:"PA11902",wo:"4191084"},
+{dt:"2026-11-18 10:23:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"대전선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044318, FX044323, FX044329, FX045239",sn:"FX044318",wo:"4188574"},
+{dt:"2026-11-18 10:23:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"대전선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044318, FX044323, FX044329, FX045239",sn:"FX044323",wo:"4188578"},
+{dt:"2026-11-18 10:23:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"대전선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044318, FX044323, FX044329, FX045239",sn:"FX044329",wo:"4188576"},
+{dt:"2026-11-18 10:23:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"대전선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044318, FX044323, FX044329, FX045239",sn:"FX045239",wo:"4188580"},
+{dt:"2026-11-18 10:30:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044296, FX045235, FX045236, FX045237, FX045238, FX045251, FX045252, FX044300",sn:"FX044296",wo:"3974800"},
+{dt:"2026-11-18 10:30:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044296, FX045235, FX045236, FX045237, FX045238, FX045251, FX045252, FX044300",sn:"FX045235",wo:"4154409"},
+{dt:"2026-11-18 10:30:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044296, FX045235, FX045236, FX045237, FX045238, FX045251, FX045252, FX044300",sn:"FX045236",wo:"4154410"},
+{dt:"2026-11-18 10:30:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044296, FX045235, FX045236, FX045237, FX045238, FX045251, FX045252, FX044300",sn:"FX045237",wo:"4154411"},
+{dt:"2026-11-18 10:30:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044296, FX045235, FX045236, FX045237, FX045238, FX045251, FX045252, FX044300",sn:"FX045238",wo:"4154412"},
+{dt:"2026-11-18 10:30:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044296, FX045235, FX045236, FX045237, FX045238, FX045251, FX045252, FX044300",sn:"FX045251",wo:"4154414"},
+{dt:"2026-11-18 10:30:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044296, FX045235, FX045236, FX045237, FX045238, FX045251, FX045252, FX044300",sn:"FX045252",wo:"4154415"},
+{dt:"2026-11-18 10:30:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"유성선병원",typ:"PM2",dev:"Artis Physio Plus",fault:"n/a",mode:"n/a",note:"s/n: FX044296, FX045235, FX045236, FX045237, FX045238, FX045251, FX045252, FX044300",sn:"FX044300",wo:"3974804"},
+{dt:"2026-11-18 10:32:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"건국대학교충주병원",typ:"base kit PM",dev:"ak98",fault:"n/a",mode:"n/a",note:"s/n AK065615, AK065616, AK065627, AK066535, AK066536, AK066537, AK066538, AK066539",sn:"AK065615",wo:"4087423"},
+{dt:"2026-11-18 10:32:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"건국대학교충주병원",typ:"base kit PM",dev:"ak98",fault:"n/a",mode:"n/a",note:"s/n AK065615, AK065616, AK065627, AK066535, AK066536, AK066537, AK066538, AK066539",sn:"AK065616",wo:"4087424"},
+{dt:"2026-11-18 10:32:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"건국대학교충주병원",typ:"base kit PM",dev:"ak98",fault:"n/a",mode:"n/a",note:"s/n AK065615, AK065616, AK065627, AK066535, AK066536, AK066537, AK066538, AK066539",sn:"AK065627",wo:"4087425"},
+{dt:"2026-11-18 10:32:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"건국대학교충주병원",typ:"base kit PM",dev:"ak98",fault:"n/a",mode:"n/a",note:"s/n AK065615, AK065616, AK065627, AK066535, AK066536, AK066537, AK066538, AK066539",sn:"AK066535",wo:"4087426"},
+{dt:"2026-11-18 10:32:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"건국대학교충주병원",typ:"base kit PM",dev:"ak98",fault:"n/a",mode:"n/a",note:"s/n AK065615, AK065616, AK065627, AK066535, AK066536, AK066537, AK066538, AK066539",sn:"AK066536",wo:"4087427"},
+{dt:"2026-11-18 10:32:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"건국대학교충주병원",typ:"base kit PM",dev:"ak98",fault:"n/a",mode:"n/a",note:"s/n AK065615, AK065616, AK065627, AK066535, AK066536, AK066537, AK066538, AK066539",sn:"AK066537",wo:"4087428"},
+{dt:"2026-11-18 10:32:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"건국대학교충주병원",typ:"base kit PM",dev:"ak98",fault:"n/a",mode:"n/a",note:"s/n AK065615, AK065616, AK065627, AK066535, AK066536, AK066537, AK066538, AK066539",sn:"AK066538",wo:"4087429"},
+{dt:"2026-11-18 10:32:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"건국대학교충주병원",typ:"base kit PM",dev:"ak98",fault:"n/a",mode:"n/a",note:"s/n AK065615, AK065616, AK065627, AK066535, AK066536, AK066537, AK066538, AK066539",sn:"AK066539",wo:"4087430"},
+{dt:"2026-11-18 10:35:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"천안순천향대병원",typ:"PM2",dev:"APP",fault:"n/a",mode:"n/a",note:"s/n FX044395, FX044396, FX044469, FX044470, FX045253, FX045254",sn:"FX044395",wo:"4055773"},
+{dt:"2026-11-18 10:35:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"천안순천향대병원",typ:"PM2",dev:"APP",fault:"n/a",mode:"n/a",note:"s/n FX044395, FX044396, FX044469, FX044470, FX045253, FX045254",sn:"FX044396",wo:"4055774"},
+{dt:"2026-11-18 10:35:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"천안순천향대병원",typ:"PM2",dev:"APP",fault:"n/a",mode:"n/a",note:"s/n FX044395, FX044396, FX044469, FX044470, FX045253, FX045254",sn:"FX044469",wo:"4055775"},
+{dt:"2026-11-18 10:35:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"천안순천향대병원",typ:"PM2",dev:"APP",fault:"n/a",mode:"n/a",note:"s/n FX044395, FX044396, FX044469, FX044470, FX045253, FX045254",sn:"FX044470",wo:"4055776"},
+{dt:"2026-11-18 10:35:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"천안순천향대병원",typ:"PM2",dev:"APP",fault:"n/a",mode:"n/a",note:"s/n FX044395, FX044396, FX044469, FX044470, FX045253, FX045254",sn:"FX045253",wo:"4156473"},
+{dt:"2026-11-18 10:35:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"천안순천향대병원",typ:"PM2",dev:"APP",fault:"n/a",mode:"n/a",note:"s/n FX044395, FX044396, FX044469, FX044470, FX045253, FX045254",sn:"FX045254",wo:"4156474"},
+{dt:"2026-11-18 14:47:00",sender:"윤성효부장님",acc:"윤성효",time:"08:00",acct:"엄재호내과",typ:"Repair",dev:"AK98",fault:"# 607 alarm",mode:"Disinfection",note:"16922",sn:"16922",wo:"4192096"},
+{dt:"2026-11-20 10:46:00",sender:"윤성효부장님",acc:"윤성효",time:"09:00",acct:"엄재호내과",typ:"Repair",dev:"AK98",fault:"# BPM failure",mode:"treatment",note:"16837, AK054959",sn:"16837",wo:"4198862"},
+{dt:"2026-11-20 10:46:00",sender:"윤성효부장님",acc:"윤성효",time:"09:00",acct:"엄재호내과",typ:"Repair",dev:"AK98",fault:"# BPM failure",mode:"treatment",note:"16837, AK054959",sn:"AK054959",wo:"4198863"},
+{dt:"2026-11-20 10:47:00",sender:"윤성효부장님",acc:"윤성효",time:"08:00",acct:"엄재호내과",typ:"Repair",dev:"AK98",fault:"# 557 alarm",mode:"setup",note:"AK054957",sn:"AK054957",wo:"4198865"},
+{dt:"2026-11-20 11:03:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"충남대학교병원",typ:"Installation",dev:"AK98",fault:"n/a",mode:"n/a",note:"s/n: AK080478, AK080479, AK080481, AK080482, AK080484, AK080602, AK080603",sn:"AK080478",wo:"4199692"},
+{dt:"2026-11-20 11:03:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"충남대학교병원",typ:"Installation",dev:"AK98",fault:"n/a",mode:"n/a",note:"s/n: AK080478, AK080479, AK080481, AK080482, AK080484, AK080602, AK080603",sn:"AK080479",wo:"4199699"},
+{dt:"2026-11-20 11:03:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"충남대학교병원",typ:"Installation",dev:"AK98",fault:"n/a",mode:"n/a",note:"s/n: AK080478, AK080479, AK080481, AK080482, AK080484, AK080602, AK080603",sn:"AK080481",wo:"4199700"},
+{dt:"2026-11-20 11:03:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"충남대학교병원",typ:"Installation",dev:"AK98",fault:"n/a",mode:"n/a",note:"s/n: AK080478, AK080479, AK080481, AK080482, AK080484, AK080602, AK080603",sn:"AK080482",wo:"4199703"},
+{dt:"2026-11-20 11:03:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"충남대학교병원",typ:"Installation",dev:"AK98",fault:"n/a",mode:"n/a",note:"s/n: AK080478, AK080479, AK080481, AK080482, AK080484, AK080602, AK080603",sn:"AK080484",wo:"4199706"},
+{dt:"2026-11-20 11:03:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"충남대학교병원",typ:"Installation",dev:"AK98",fault:"n/a",mode:"n/a",note:"s/n: AK080478, AK080479, AK080481, AK080482, AK080484, AK080602, AK080603",sn:"AK080602",wo:"4199707"},
+{dt:"2026-11-20 11:03:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"충남대학교병원",typ:"Installation",dev:"AK98",fault:"n/a",mode:"n/a",note:"s/n: AK080478, AK080479, AK080481, AK080482, AK080484, AK080602, AK080603",sn:"AK080603",wo:"4199709"},
+{dt:"2026-11-21 17:46:00",sender:"윤성효부장님",acc:"윤성효",time:"07:30",acct:"서연석내과",typ:"Repair",dev:"AK98",fault:"# 568 error",mode:"setup",note:"AK055763",sn:"AK055763"},
+{dt:"2026-11-21 17:48:00",sender:"윤성효부장님",acc:"윤성효",time:"11:30",acct:"효성병원",typ:"Repair",dev:"AK98",fault:"# External leak",mode:"Disinfection",note:"AK078587",sn:"AK078587"},
+{dt:"2026-11-23 15:14:00",sender:"윤성효부장님",acc:"윤성효",time:"08:30",acct:"효성병원",typ:"Repair",dev:"AK98",fault:"# Internal leak",mode:"setup",note:"AK078385",sn:"AK078385",wo:"4209301"},
+{dt:"2026-11-23 15:20:00",sender:"다온_신상학 과장",acc:"신상학",time:"n/a",acct:"박영선내과",typ:"repair",dev:"AK98",fault:"#0117 049 003 005",mode:"setup",note:"s/n 19453",sn:"19453",wo:"4209320"},
+{dt:"2026-11-24 17:22:00",sender:"윤성효부장님",acc:"윤성효",time:"09:30",acct:"서연석내과",typ:"Repair",dev:"AK98",fault:"# 0506 009 001 045 error",mode:"treatment",note:"AK055664",sn:"AK055664",wo:"4212341"},
+{dt:"2026-11-24 17:23:00",sender:"윤성효부장님",acc:"윤성효",time:"09:30",acct:"서연석내과",typ:"Repair",dev:"AK98",fault:"# Unstable conductivity",mode:"treatment",note:"AK055772",sn:"AK055772",wo:"4212343"},
+{dt:"2026-11-24 17:25:00",sender:"윤성효부장님",acc:"윤성효",time:"08:30",acct:"최지욱내과",typ:"Repair",dev:"AK98",fault:"# Unstable conductivity",mode:"setup",note:"21869",sn:"21869",wo:"4212346"},
+{dt:"2026-11-24 17:27:00",sender:"윤성효부장님",acc:"윤성효",time:"08:30",acct:"충북대병원",typ:"Repair",dev:"AK98",fault:"# 503 Battery fail",mode:"setup",note:"27116",sn:"27116",wo:"4212350"},
+{dt:"2026-11-26 16:05:00",sender:"윤성효부장님",acc:"윤성효",time:"08:00",acct:"엄재호내과",typ:"Repair",dev:"AK98",fault:"# 0511 088 066 027",mode:"setup",note:"26563",sn:"26563"},
+{dt:"2026-11-26 16:06:00",sender:"윤성효부장님",acc:"윤성효",time:"08:30",acct:"효성병원",typ:"Repair",dev:"AK98",fault:"# 0511 088 130 029",mode:"setup",note:"AK078559",sn:"AK078559"},
+{dt:"2026-11-27 13:27:00",sender:"윤성효부장님",acc:"윤성효",time:"08:30",acct:"엄재호내과",typ:"Repair",dev:"AK98",fault:"# Internal leak",mode:"setup",note:"16854",sn:"16854"},
+{dt:"2026-11-28 22:46:00",sender:"윤성효부장님",acc:"윤성효",time:"17:30",acct:"단국대병원",typ:"Repair",dev:"Artis physio",fault:"# External leak",mode:"Disinfection",note:"FX031030",sn:"FX031030"},
+{dt:"2026-11-28 22:47:00",sender:"윤성효부장님",acc:"윤성효",time:"17:30",acct:"단국대병원",typ:"Repair",dev:"AK98",fault:"# 537 alarm",mode:"Disinfection",note:"21873",sn:"21873"},
+{dt:"2026-11-30 17:37:00",sender:"윤성효부장님",acc:"윤성효",time:"08:00",acct:"효성병원",typ:"Repair",dev:"Prismaflex",fault:"scale test failure",mode:"setup",note:"PA14906",sn:"PA14906",wo:"10259345"},
+{dt:"2026-11-30 17:39:00",sender:"윤성효부장님",acc:"윤성효",time:"07:30",acct:"단국대병원",typ:"Repair",dev:"Artis physio",fault:"# 470 error",mode:"setup",note:"FX031400",sn:"FX031400",wo:"10259347"},
 ];
 
 // Auto-normalize: AK98 장비의 PM은 Base Kit PM으로 처리
@@ -2483,15 +2658,14 @@ var CUST_DATA=[
   { acc:'신상학', color:'#72256B',
     rows:[
       {n:'서산조은내과',    v:[40,0,0,0,0,0,0,0,0,1,0,0], ec:false, t:41},
-      {n:'부여서울연합내과',v:[16,0,0,0,0,0,0,0,0,1,0,0], ec:false, t:17},
       {n:'남궁요양병원',    v:[19,0,0,0,0,0,0,0,0,1,0,0], ec:false, t:20},
       {n:'충무병원',        v:[21,0,0,0,3,0,3,0,0,1,2,0], ec:false, t:30},
       {n:'박영선내과',      v:[38,0,0,0,0,0,0,0,0,1,0,0], ec:false, t:39},
       {n:'김재하내과',      v:[7, 0,0,0,0,0,0,0,0,0,0,0], ec:true,  t:7},
       {n:'이화병원',        v:[29,0,0,0,0,0,0,0,0,1,0,0], ec:false, t:30}
     ],
-    sub:[170,0,0,0,3,0,3,0,0,6,2,0], subT:184,
-    ew:[170,3,3,8], ewT:181
+    sub:[154,0,0,0,3,0,3,0,0,5,2,0], subT:167,
+    ew:[154,3,3,7], ewT:164
   }
 ];
 
@@ -2578,6 +2752,270 @@ function renderCustomer(){
   el.innerHTML=html;
 }
 
+
+// ── Dashboard Tab (2026-11-22) ─────────────────────────────────────────────
+// 요청(최해림 회신 제외)·Repair·30일 재수리 등 집계. 접수자는 resolveAcc()와 같은 규칙.
+var DB={period:'',acc:'',dev:'',repAll:false,rows:null};
+var DB_TYPES=['Repair','FCH','Base Kit PM','PM2','PM','Install','Upgrade'];
+var DB_TCOL={'Repair':'#72256B','FCH':'#B07D2E','Base Kit PM':'#6CA07A','PM2':'#105742','PM':'#A4599C','Install':'#9CC3B2','Upgrade':'#9B879A'};
+var DB_ALIAS={'충남대학교병원':'충남대병원','서울연합내과':'부여서울연합내과','천안충무병원':'충무병원','김철우푸른내과':'예산김철우푸른내과',
+ '선병원':'대전선병원','송창헌내과의원':'송창헌내과','순천향 천안병원':'천안순천향대병원','순천향천안병원':'천안순천향대병원',
+ '순천향대학교병원':'천안순천향대병원','참편한365내과의원':'참편한365내과','참편한내과':'참편한365내과','참편한365병원':'참편한365내과',
+ '조은내과':'서산조은내과','충북대':'충북대병원','을지대학교병원':'대전을지대학교병원','건국대충주병원':'건국대학교충주병원',
+ '세종충남대학교병원':'세종충남대병원','하나병원':'청주하나병원','베스티안 오송병원':'베스티안오송병원'};
+function dbType(t){t=(t||'').toLowerCase().trim();
+  if(t==='repair')return'Repair'; if(t.indexOf('fch')>=0)return'FCH'; if(t.indexOf('pm2')>=0)return'PM2';
+  if(t.indexOf('base kit')>=0)return'Base Kit PM'; if(t.indexOf('install')>=0)return'Install';
+  if(t.indexOf('upgrade')>=0)return'Upgrade'; if(t.indexOf('pm')===0)return'PM'; return'';}
+function dbDev(d){d=(d||'').toLowerCase().replace(/\(\d+대\)/,'').trim();
+  if(d==='ak98')return'AK98'; if(d==='app'||d.indexOf('physio plus')>=0)return'Artis Physio Plus';
+  if(d.indexOf('artis')===0||d==='ap')return'Artis Physio'; if(d==='cwp66')return'CWP66'; if(d==='cwp64')return'CWP64';
+  if(d==='prismaflex')return'PrismaFlex'; if(d==='prismax')return'PrisMax'; if(d.indexOf('wro')===0)return'WRO'; return'';}
+function dbMode(m){m=(m||'').toLowerCase();
+  if(m.indexOf('setup')>=0)return'Setup'; if(m.indexOf('disinfection')>=0)return'Disinfection'; if(m.indexOf('treatment')>=0)return'Treatment'; return'';}
+function dbFault(f){var r=(f||'').toLowerCase().replace(/\s+/g,' ').trim(),m;
+  if(!r||r==='n/a')return['',''];
+  if(r.indexOf('internal leak')>=0)return['누수(내부)','Internal leak'];
+  if(r.indexOf('external leak')>=0)return['누수(외부)','External leak'];
+  if(r.indexOf('conductiv')>=0)return['전도도 불안정','Unstable conductivity'];
+  if(/503|battery/.test(r))return['배터리 #503','#503 Battery failure'];
+  if(r.indexOf('bpm')>=0||r.indexOf('bp cuff')>=0)return['혈압계(BPM)','BPM failure'];
+  if(r.indexOf('scale')>=0)return['Scale 테스트','Scale test failure'];
+  if(/ultrafilter|u9000/.test(r))return['고객 요청','UF 교체 요청'];
+  if(/micro|filter/.test(r))return['고객 요청','5μ 필터 교체 요청'];
+  if(r.indexOf('water quality')>=0)return['고객 요청','수질 검사 요청'];
+  if(r.indexOf('disinfection')>=0)return['고객 요청','CWP 소독 요청'];
+  if(r.indexOf('customer request')>=0)return['고객 요청','기타 고객 요청'];
+  m=r.match(/0?5\d\d ?\d{3} ?\d{3} ?\d{3}/);
+  if(m){var d=m[0].replace(/ /g,'');while(d.length<12)d='0'+d;return['T1 테스트 코드',d.replace(/(\d{4})(\d{3})(\d{3})(\d{2,3})/,'$1 $2 $3 $4')];}
+  if(r.indexOf('broken')>=0||r.indexOf('파손')>=0)return['파손','Broken'];
+  m=r.match(/(\d{2,3})/); if(m)return['알람 코드','#'+m[1]];
+  return['기타',(f||'').trim()];}
+function dbSnKey(sn){var s=(sn||'').toUpperCase().replace(/\s/g,''),m;if(!s)return'';
+  m=s.match(/^(AK|FX|PA)?0*(\d{3,})$/); if(!m)return s; return (m[1]==='FX'||m[1]==='PA'?m[1]:'')+m[2];}
+function dbReply(n){n=n||''; if(/^yes/i.test(n))return'재방문 인정'; if(/unrelated/i.test(n))return'무관(이전 건과 다른 고장)';
+  if(/12 months/i.test(n))return'12개월 내 서비스 없음'; if(/no service records/i.test(n))return'서비스 기록 없음'; return'WO 번호만 회신';}
+
+function dbRows(){
+  if(DB.rows) return DB.rows;
+  var rows=WO.map(function(w){
+    var reply=w.sender==='최해림', f=reply?['','']:dbFault(w.fault), tm=(w.time||'').match(/^(\d{1,2}):\d{2}$/);
+    var d=new Date(w.dt.slice(0,10)+'T00:00:00Z'), a=(w.acct||'').trim();
+    return {date:w.dt.slice(0,10), ym:w.dt.slice(0,7), wd:(d.getUTCDay()+6)%7, hour:tm?+tm[1]:null,
+      kind:reply?'회신':'요청', acc:resolveAcc(w), acct:DB_ALIAS[a]||a, type:reply?'':dbType(w.typ), device:reply?'':dbDev(w.dev),
+      mode:reply?'':dbMode(w.mode), fgroup:f[0], fault:f[1], fraw:(reply||w.fault==='n/a')?'':(w.fault||''),
+      sn:(w.sn||'').toUpperCase(), key:dbSnKey(w.sn), wo:w.wo||'', reply:reply?dbReply(w.note):'', gap:null, pdate:'', pfault:''};
+  });
+  var last={};
+  rows.filter(function(r){return r.kind==='요청';}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;}).forEach(function(r){
+    if(r.type!=='Repair'||!r.key) return; var p=last[r.key];
+    if(p){r.gap=Math.round((new Date(r.date)-new Date(p.date))/864e5); r.pdate=p.date; r.pfault=p.fault||p.fraw;}
+    last[r.key]=r;});
+  DB.rows=rows; return rows;
+}
+function dbIsPartial(ym,lastDate){return !!lastDate && ym===lastDate.slice(0,7) && +lastDate.slice(8)<25;}
+function dbMonths(a,b){var out=[],y=+a.slice(0,4),m=+a.slice(5,7);for(;;){var k=y+'-'+(m<10?'0':'')+m;out.push(k);if(k>=b)break;m++;if(m>12){m=1;y++;}}return out;}
+function dbFiltered(){
+  var all=dbRows(), last=all.reduce(function(a,r){return r.date>a?r.date:a;},'');
+  var yms=[]; all.forEach(function(r){if(yms.indexOf(r.ym)<0)yms.push(r.ym);}); yms.sort();
+  yms=yms.filter(function(m){return !dbIsPartial(m,last);}); var recent=yms.slice(-6);
+  return all.filter(function(r){
+    return (!DB.period||(DB.period==='L6'?recent.indexOf(r.ym)>=0:r.ym.indexOf(DB.period)===0)) &&
+      (!DB.acc||r.acc===DB.acc) && (!DB.dev||r.device===DB.dev);});
+}
+function dbRepeat(r){return r.type==='Repair'&&r.gap!==null&&r.gap>=1&&r.gap<=30;}
+function dbCount(arr,fn){var m={};arr.forEach(function(x){var k=fn(x);m[k]=(m[k]||0)+1;});return m;}
+function dbTop(m){var b=null,n=-1;Object.keys(m).forEach(function(k){if(m[k]>n){n=m[k];b=k;}});return b;}
+function dbP(a,b){return b?(Math.round(a/b*1000)/10)+'%':'—';}
+function dbN(v){return v===null||v===undefined?'—':Number(v).toLocaleString('ko-KR');}
+
+function dbBarList(items,max){
+  if(!items.length) return '<div class="db-empty">선택한 조건에 해당하는 데이터가 없습니다.</div>';
+  return '<div class="db-bars">'+items.map(function(it,i){
+    return '<div class="db-bar" data-tip="'+i+'"><div class="db-bar-l"><div>'+esc(it.label)+'</div>'+(it.sub?'<small>'+esc(it.sub)+'</small>':'')+'</div>'+
+      '<div class="db-bar-t">'+it.segs.filter(function(s){return s.v;}).map(function(s){return '<i style="width:'+(s.v/max*100)+'%;background:'+s.c+'"></i>';}).join('')+'</div>'+
+      '<div class="db-bar-v">'+dbN(it.total)+(it.pct?'<small>'+it.pct+'</small>':'')+'</div></div>';}).join('')+'</div>';
+}
+
+function renderDash(){
+  var el=document.getElementById('dashPanelInner'); if(!el) return;
+  var f=dbFiltered(), q=f.filter(function(r){return r.kind==='요청';}), rep=q.filter(function(r){return r.type==='Repair';});
+  var again=rep.filter(dbRepeat), pct=function(a,b){return b?Math.round(a/b*1000)/10:null;};
+  var lastDate=q.reduce(function(a,r){return r.date>a?r.date:a;},'');
+  var byM=dbCount(q,function(r){return r.ym;}), have=Object.keys(byM).sort();
+  var months=have.length?dbMonths(have[0],have[have.length-1]):[];
+  var full=months.filter(function(m){return !dbIsPartial(m,lastDate);});
+  var avg=function(ks){return ks.length?ks.reduce(function(s,k){return s+(byM[k]||0);},0)/ks.length:null;};
+  var r3=full.length>=3?avg(full.slice(-3)):null, p3=full.length>=6?avg(full.slice(-6,-3)):null;
+  var r1=function(v){return v===null?null:Math.round(v*10)/10;};
+  var chg=(r3!==null&&p3)?Math.round((r3/p3-1)*1000)/10:null;
+
+  // 고장 Top 10
+  var fm={}; rep.forEach(function(r){ if(!r.fault||r.fgroup==='기타') return;
+    var o=fm[r.fault]=fm[r.fault]||{fault:r.fault,group:r.fgroup,n:0,dev:{}}; o.n++; o.dev[r.device]=(o.dev[r.device]||0)+1;});
+  var faults=Object.keys(fm).map(function(k){return fm[k];}).sort(function(a,b){return b.n-a.n;}).slice(0,10);
+  // 장비별 발생 단계
+  var MODES=[['Setup','#72256B'],['Disinfection','#6CA07A'],['Treatment','#AE4048'],['미기재','#C9BFC7']];
+  var dm={}; rep.forEach(function(r){var o=dm[r.device]=dm[r.device]||{device:r.device,total:0,'Setup':0,'Disinfection':0,'Treatment':0,'미기재':0};o[r.mode||'미기재']++;o.total++;});
+  var devs=Object.keys(dm).map(function(k){return dm[k];}).sort(function(a,b){return b.total-a.total;});
+  // TS 회신
+  var rc=dbCount(f.filter(function(r){return r.kind==='회신';}),function(r){return r.reply;});
+  var replies=Object.keys(rc).map(function(k){return {result:k,n:rc[k]};}).sort(function(a,b){return b.n-a.n;});
+  // 거래처
+  var am={}; q.forEach(function(r){var o=am[r.acct]=am[r.acct]||{acct:r.acct,n:0,rep:0,again:0,by:{},dev:{}};
+    o.n++; if(r.type==='Repair'){o.rep++; if(dbRepeat(r))o.again++;} o.by[r.acc]=(o.by[r.acc]||0)+1; o.dev[r.device]=(o.dev[r.device]||0)+1;});
+  var accts=Object.keys(am).map(function(k){return am[k];}).sort(function(a,b){return b.n-a.n;}).slice(0,12);
+  // 재수리 목록
+  var reps=again.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0;});
+  var topFault=faults.length?faults[0].fault:'—';
+
+  DB.view={months:months,byType:null,faults:faults,devs:devs,replies:replies,MODES:MODES,heat:q.filter(function(r){return r.hour!==null;}),lastDate:lastDate};
+  var mt={}; q.forEach(function(r){var o=mt[r.ym]=mt[r.ym]||{};o[r.type]=(o[r.type]||0)+1;});
+  DB.view.byType=months.map(function(m){var o={ym:m,total:0,partial:dbIsPartial(m,lastDate)};DB_TYPES.forEach(function(t){o[t]=(mt[m]&&mt[m][t])||0;o.total+=o[t];});return o;});
+
+  var chip=function(grp,v,label,cur){return '<button class="seg'+(cur===v?' on':'')+'" data-db="'+grp+'" data-v="'+esc(v)+'">'+esc(label)+'</button>';};
+  var h='';
+  h+='<div class="db-filt">'+
+    '<div class="db-frow"><span class="db-flbl">기간</span><div class="seg-row">'+chip('period','','전체',DB.period)+chip('period','L6','최근 6개월',DB.period)+chip('period','2026','2026년',DB.period)+chip('period','2025','2025년',DB.period)+'</div></div>'+
+    '<div class="db-frow"><span class="db-flbl">접수자</span><div class="seg-row">'+chip('acc','','전체',DB.acc)+['윤성효','신상학','차병철'].map(function(a){return chip('acc',a,a,DB.acc);}).join('')+'</div></div>'+
+    '<div class="db-frow"><span class="db-flbl">장비</span><div class="seg-row">'+chip('dev','','전체',DB.dev)+['AK98','Artis Physio','Artis Physio Plus','CWP66','CWP64','PrismaFlex'].map(function(d){return chip('dev',d,d,DB.dev);}).join('')+'</div></div>'+
+  '</div>';
+  h+='<div class="db-lede">선택한 조건에서 접수된 요청 <b>'+dbN(q.length)+'건</b> 중 Repair가 <b>'+(pct(rep.length,q.length)===null?'—':pct(rep.length,q.length))+'%</b>이고, 가장 많이 들어온 고장은 <b>'+esc(topFault)+'</b>입니다. 같은 장비를 30일 안에 다시 수리한 건은 <b>'+dbN(again.length)+'건</b>입니다.</div>';
+  h+='<div class="db-kpis">'+
+    '<div class="db-kpi"><div class="db-kpi-l">접수 요청</div><div class="db-kpi-v">'+dbN(q.length)+'<small>건</small></div><div class="db-kpi-s">'+(months.length?months[0].replace('-','.')+' ~ '+months[months.length-1].replace('-','.'):'—')+' · 거래처 <b>'+dbN(Object.keys(am).length)+'</b>곳</div></div>'+
+    '<div class="db-kpi"><div class="db-kpi-l">월평균 요청</div><div class="db-kpi-v">'+dbN(r1(avg(full)))+'<small>건</small></div><div class="db-kpi-s">최근 3개월 평균 <b>'+dbN(r1(r3))+'</b>건, 직전 3개월 대비 <b>'+(chg===null?'—':(chg>0?'+':'')+chg+'%')+'</b></div></div>'+
+    '<div class="db-kpi"><div class="db-kpi-l">Repair 비중</div><div class="db-kpi-v">'+(pct(rep.length,q.length)===null?'—':pct(rep.length,q.length))+'<small>%</small></div><div class="db-kpi-s">고장 수리 <b>'+dbN(rep.length)+'</b>건, 나머지는 FCH·PM·설치</div></div>'+
+    '<div class="db-kpi"><div class="db-kpi-l">30일 내 재수리</div><div class="db-kpi-v">'+dbN(again.length)+'<small>건</small></div><div class="db-kpi-s">Repair의 <b>'+(pct(again.length,rep.length)===null?'—':pct(again.length,rep.length)+'%')+'</b> · 같은 S/N을 1~30일 안에 다시 수리</div></div>'+
+    '<div class="db-kpi warn"><div class="db-kpi-l">치료 중 고장</div><div class="db-kpi-v">'+dbN(rep.filter(function(r){return r.mode==='Treatment';}).length)+'<small>건</small></div><div class="db-kpi-s">Repair의 <b>'+dbP(rep.filter(function(r){return r.mode==='Treatment';}).length,rep.length)+'</b> · 환자 치료 중 발생</div></div>'+
+  '</div>';
+  h+='<div class="stat-card"><div class="db-card-h"><span class="db-card-t">월별 요청 추이</span><span class="db-card-n">유형별 누적 · 범례 %는 기간 전체 대비, 막대에 올리면 그 달 구성비 · 흐린 막대는 집계 중</span></div><div class="db-chart" id="dbMonthly"></div></div>';
+  h+='<div class="db-grid">'+
+    '<div class="stat-card"><div class="db-card-h"><span class="db-card-t">많이 들어온 고장 Top 10</span><span class="db-card-n">%는 전체 Repair 대비 · 같은 증상·코드끼리 묶음</span></div><div class="db-chart" id="dbFaults">'+
+      dbBarList(faults.map(function(o){return {label:o.fault,sub:o.group,total:o.n,pct:dbP(o.n,rep.length),segs:[{v:o.n,c:'#72256B'}]};}),faults.length?faults[0].n:1)+'</div></div>'+
+    '<div class="stat-card"><div class="db-card-h"><span class="db-card-t">장비별 고장 발생 단계</span><span class="db-card-n">%는 전체 Repair 대비 · 언제 고장 났는지</span></div><div class="db-chart" id="dbDevs">'+
+      dbBarList(devs.map(function(o){return {label:o.device,total:o.total,pct:dbP(o.total,rep.length),segs:MODES.map(function(m){return {v:o[m[0]],c:m[1]};})};}),devs.length?devs[0].total:1)+
+      '<div class="db-leg">'+MODES.map(function(m){var n=devs.reduce(function(a,o){return a+(o[m[0]]||0);},0);return '<span><i style="background:'+m[1]+'"></i>'+(m[0]==='Disinfection'?'Disinfection(소독)':m[0]==='Treatment'?'Treatment(치료 중)':m[0])+' <b>'+dbP(n,rep.length)+'</b></span>';}).join('')+'</div></div></div>'+
+  '</div>';
+  h+='<div class="db-grid">'+
+    '<div class="stat-card"><div class="db-card-h"><span class="db-card-t">고장 발생 요일·시간대</span><span class="db-card-n">발생 시각이 적힌 요청만 · 진할수록 많음</span></div><div class="db-chart" id="dbHeat"></div></div>'+
+    '<div class="stat-card"><div class="db-card-h"><span class="db-card-t">TS 재방문 확인 회신</span><span class="db-card-n">%는 회신 전체 대비 · 장비 필터 시 제외</span></div><div class="db-chart" id="dbReplies">'+
+      dbBarList(replies.map(function(o){return {label:o.result,total:o.n,pct:dbP(o.n,replies.reduce(function(a,x){return a+x.n;},0)),segs:[{v:o.n,c:o.result==='재방문 인정'?'#AE4048':'#105742'}]};}),replies.length?replies[0].n:1)+'</div></div>'+
+  '</div>';
+  h+='<div class="stat-card"><div class="db-card-h"><span class="db-card-t">거래처별 요청 Top 12</span><span class="db-card-n">% — 요청: 전체 대비 · Repair·재수리: 그 거래처 요청·Repair 대비 · 담당 = 가장 많이 접수한 사람</span></div><div class="db-tw"><table class="db-tbl"><thead><tr><th>거래처</th><th>담당</th><th class="n">요청</th><th class="n">Repair</th><th class="n">30일 재수리</th><th>주요 장비</th></tr></thead><tbody>'+
+    (accts.length?accts.map(function(o){return '<tr><td>'+esc(o.acct)+'</td><td>'+esc(dbTop(o.by))+'</td><td class="n">'+dbN(o.n)+'<span class="db-pct">'+dbP(o.n,q.length)+'</span></td><td class="n">'+dbN(o.rep)+'<span class="db-pct">'+dbP(o.rep,o.n)+'</span></td><td class="n">'+(o.again?'<span class="db-pill '+(o.again>=3?'bad':'warn')+'">'+o.again+'</span>':'0')+(o.rep?'<span class="db-pct">'+dbP(o.again,o.rep)+'</span>':'')+'</td><td>'+esc(dbTop(o.dev))+'</td></tr>';}).join(''):'<tr><td colspan="6" class="db-empty">선택한 조건에 해당하는 요청이 없습니다.</td></tr>')+
+    '</tbody></table></div></div>';
+  var shown=DB.repAll?reps:reps.slice(0,15);
+  h+='<div class="stat-card"><div class="db-card-h"><span class="db-card-t">30일 내 재수리 목록</span><span class="db-card-n">같은 S/N에 30일 안에 다시 Repair 요청 · 최근 순 · 행을 누르면 검색</span></div><div class="db-tw"><table class="db-tbl"><thead><tr><th>요청일</th><th>거래처</th><th>장비</th><th>S/N</th><th class="n">간격</th><th>이번 고장</th><th>이전 고장</th><th>WO</th></tr></thead><tbody>'+
+    (shown.length?shown.map(function(r){return '<tr data-sn="'+esc(r.sn)+'" style="cursor:pointer"><td>'+r.date+'</td><td>'+esc(r.acct)+'</td><td>'+esc(r.device)+'</td><td>'+esc(r.sn)+'</td><td class="n"><span class="db-pill '+(r.gap<=7?'bad':'warn')+'">'+r.gap+'일</span></td><td class="w">'+esc(r.fault||r.fraw||'—')+'</td><td class="w">'+esc(r.pfault||'—')+' ('+r.pdate.slice(5).replace('-','/')+')</td><td>'+esc(r.wo||'—')+'</td></tr>';}).join(''):'<tr><td colspan="8" class="db-empty">선택한 조건에서 30일 내 재수리가 없습니다.</td></tr>')+
+    '</tbody></table></div>'+(reps.length>15?'<button class="db-more" id="dbRepMore">'+(DB.repAll?'15건만 보기':'전체 '+reps.length+'건 보기')+'</button>':'')+'</div>';
+  h+='<details class="db-foot"><summary>데이터 기준</summary><ul>'+
+    '<li>최해림 님 WO 회신 133행은 요청이 아니라 회신으로 따로 셉니다(요청 1,043건).</li>'+
+    '<li>거래처 표기 차이는 묶었습니다(예: 순천향 천안병원·순천향대학교병원 → 천안순천향대병원, 조은내과 → 서산조은내과).</li>'+
+    '<li>재수리: S/N 정규화(AK·앞자리 0 제거) 후 같은 장비의 직전 Repair와 1~30일 간격. 같은 날 중복(0일)은 제외.</li>'+
+    '<li>25일 이전에 끝나는 마지막 달은 집계 중으로 보고 월평균·최근 6개월에서 뺍니다.</li>'+
+    '<li>고장 발생 시각은 요청에 적힌 시각 기준이며, 없는 건은 시간대 차트에서 빠집니다.</li></ul></details>';
+  h+='<div class="db-tip" id="dbTip"></div>';
+  el.innerHTML=h;
+  dbDrawMonthly(); dbDrawHeat(); dbWire(el);
+}
+
+function dbTipShow(container,ev,head,lines){
+  var t=document.getElementById('dbTip'); if(!t) return;
+  t.innerHTML='<div class="db-tip-h">'+esc(head)+'</div>'+lines.map(function(l){return '<div class="db-tip-r"><span>'+esc(l[0])+'</span><b>'+esc(l[1])+'</b></div>';}).join('');
+  t.style.display='block';
+  var panel=document.getElementById('dashPanelInner').getBoundingClientRect();
+  var x=ev.clientX-panel.left, y=ev.clientY-panel.top, w=t.offsetWidth;
+  t.style.left=Math.max(4,Math.min(panel.width-w-4,x+14))+'px';
+  t.style.top=Math.max(0,y-t.offsetHeight-12)+'px';
+}
+function dbTipHide(){var t=document.getElementById('dbTip'); if(t) t.style.display='none';}
+
+function dbDrawMonthly(){
+  var box=document.getElementById('dbMonthly'); if(!box) return;
+  var rows=DB.view.byType;
+  if(!rows.length){box.innerHTML='<div class="db-empty">선택한 조건에 해당하는 요청이 없습니다.</div>';return;}
+  var W=Math.max(280,box.clientWidth), H=240, ml=30, mr=4, mt=18, mb=24;
+  var max=Math.max.apply(null,rows.map(function(r){return r.total;}))||1;
+  var stepY=max<=20?5:max<=60?20:max<=150?30:50, top=Math.ceil(max/stepY)*stepY;
+  var y=function(v){return H-mb-(v/top)*(H-mt-mb);};
+  var step=(W-ml-mr)/rows.length, bw=Math.max(3,step*0.72);
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="월별 WO 요청 건수, 점검 유형별 누적 막대">';
+  for(var v=0;v<=top;v+=stepY){s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="rgba(27,18,25,0.07)"/><text x="'+(ml-6)+'" y="'+(y(v)+3.5)+'" text-anchor="end" font-size="10" fill="#9B879A">'+v+'</text>';}
+  var every=Math.max(1,Math.ceil(38/step));
+  rows.forEach(function(r,i){
+    var x=ml+i*step+(step-bw)/2, acc=0;
+    DB_TYPES.forEach(function(t){ if(!r[t]) return; var y1=y(acc+r[t]), y0=y(acc); acc+=r[t];
+      s+='<rect x="'+x+'" y="'+y1+'" width="'+bw+'" height="'+Math.max(0,y0-y1)+'" fill="'+DB_TCOL[t]+'"'+(r.partial?' opacity="0.4"':'')+'/>';});
+    if(bw>=14&&r.total) s+='<text x="'+(x+bw/2)+'" y="'+(y(r.total)-5)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1B1219">'+r.total+'</text>';
+    if(i%every===0) s+='<text x="'+(x+bw/2)+'" y="'+(H-7)+'" text-anchor="middle" font-size="10" fill="#9B879A">'+r.ym.slice(2,4)+'.'+r.ym.slice(5)+'</text>';
+    s+='<rect class="db-hit" data-i="'+i+'" x="'+(ml+i*step)+'" y="'+mt+'" width="'+step+'" height="'+(H-mt-mb)+'" fill="transparent"/>';
+  });
+  s+='</svg>';
+  var used=DB_TYPES.filter(function(t){return rows.some(function(r){return r[t]>0;});});
+  var sum=rows.reduce(function(a,r){return a+r.total;},0);
+  s+='<div class="db-leg">'+used.map(function(t){var n=rows.reduce(function(a,r){return a+(r[t]||0);},0);return '<span><i style="background:'+DB_TCOL[t]+'"></i>'+t+' <b>'+dbP(n,sum)+'</b></span>';}).join('')+'</div>';
+  box.innerHTML=s;
+  box.querySelectorAll('.db-hit').forEach(function(hit){
+    var r=rows[+hit.getAttribute('data-i')];
+    var show=function(ev){dbTipShow(box,ev,r.ym.replace('-','.')+(r.partial?' (집계 중)':'')+' · '+r.total+'건',used.filter(function(t){return r[t];}).map(function(t){return [t,r[t]+'건 · '+dbP(r[t],r.total)];}));};
+    hit.addEventListener('pointermove',show); hit.addEventListener('pointerdown',show); hit.addEventListener('pointerleave',dbTipHide);
+  });
+}
+
+function dbDrawHeat(){
+  var box=document.getElementById('dbHeat'); if(!box) return;
+  var rows=DB.view.heat;
+  if(!rows.length){box.innerHTML='<div class="db-empty">발생 시각이 적힌 요청이 없습니다.</div>';return;}
+  var cnt={}, max=0, hMin=6, hMax=18, days=['월','화','수','목','금','토','일'];
+  rows.forEach(function(r){var k=r.wd+'-'+r.hour;cnt[k]=(cnt[k]||0)+1;max=Math.max(max,cnt[k]);hMin=Math.min(hMin,r.hour);hMax=Math.max(hMax,r.hour);});
+  var W=Math.max(280,box.clientWidth), lw=22, top=16, ch=22, n=hMax-hMin+1, cw=(W-lw)/n, H=top+7*ch+2;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="고장 발생 시각을 요일과 시간대로 나눈 히트맵">';
+  var hs=cw<22?2:1;
+  for(var h=hMin;h<=hMax;h++){ if((h-hMin)%hs===0) s+='<text x="'+(lw+(h-hMin)*cw+cw/2)+'" y="11" text-anchor="middle" font-size="10" fill="#9B879A">'+h+'시</text>'; }
+  days.forEach(function(d,wd){
+    s+='<text x="0" y="'+(top+wd*ch+ch/2+4)+'" font-size="10.5" fill="#6B5468">'+d+'</text>';
+    for(var h=hMin;h<=hMax;h++){
+      var c=cnt[wd+'-'+h]||0, x=lw+(h-hMin)*cw, yy=top+wd*ch, op=c?(0.15+0.85*c/max):0;
+      s+='<g class="db-hc" data-l="'+d+'요일 '+h+'시대" data-n="'+c+'" data-p="'+dbP(c,rows.length)+'"><rect x="'+(x+1)+'" y="'+(yy+1)+'" width="'+Math.max(1,cw-2)+'" height="'+(ch-2)+'" rx="3" fill="'+(c?'rgba(114,37,107,'+op.toFixed(3)+')':'rgba(114,37,107,0.04)')+'"/>';
+      if(c&&cw>=18) s+='<text x="'+(x+cw/2)+'" y="'+(yy+ch/2+4)+'" text-anchor="middle" font-size="10" fill="'+(c/max>0.55?'#FFFFFF':'#1B1219')+'">'+c+'</text>';
+      s+='</g>';
+    }
+  });
+  box.innerHTML=s+'</svg>';
+  box.querySelectorAll('.db-hc').forEach(function(g){
+    var show=function(ev){dbTipShow(box,ev,g.getAttribute('data-l'),[['발생 건수',g.getAttribute('data-n')+'건'],['시각 기록 요청 대비',g.getAttribute('data-p')]]);};
+    g.addEventListener('pointermove',show); g.addEventListener('pointerdown',show); g.addEventListener('pointerleave',dbTipHide);
+  });
+}
+
+function dbWire(el){
+  el.querySelectorAll('button[data-db]').forEach(function(b){
+    b.addEventListener('click',function(){DB[b.getAttribute('data-db')]=b.getAttribute('data-v');DB.repAll=false;renderDash();});
+  });
+  var more=document.getElementById('dbRepMore');
+  if(more) more.addEventListener('click',function(){DB.repAll=!DB.repAll;renderDash();});
+  var tipFor=function(id,list,fn){var box=document.getElementById(id); if(!box) return;
+    box.querySelectorAll('.db-bar').forEach(function(row){var o=list[+row.getAttribute('data-tip')];
+      var show=function(ev){var t=fn(o);dbTipShow(box,ev,t[0],t[1]);};
+      row.addEventListener('pointermove',show); row.addEventListener('pointerdown',show); row.addEventListener('pointerleave',dbTipHide);});};
+  tipFor('dbFaults',DB.view.faults,function(o){var td=dbTop(o.dev);return [o.fault,[['분류',o.group],['건수',o.n+'건'],['가장 많은 장비',td+' '+o.dev[td]+'건']]];});
+  tipFor('dbDevs',DB.view.devs,function(o){return [o.device+' · Repair '+o.total+'건',DB.view.MODES.filter(function(m){return o[m[0]];}).map(function(m){return [m[0],o[m[0]]+'건 ('+Math.round(o[m[0]]/o.total*100)+'%)'];})];});
+  var rs=DB.view.replies.reduce(function(a,o){return a+o.n;},0);
+  tipFor('dbReplies',DB.view.replies,function(o){return [o.result,[['건수',o.n+'건'],['비중',Math.round(o.n/rs*100)+'%']]];});
+  // 재수리 행 → 검색 탭에서 해당 S/N 검색
+  el.querySelectorAll('tr[data-sn]').forEach(function(tr){
+    tr.addEventListener('click',function(){var sn=tr.getAttribute('data-sn'); if(!sn) return;
+      var inp=document.getElementById('sInp'); inp.value=sn; inp.dispatchEvent(new Event('input'));
+      switchTab('search',document.querySelector('.bnav-item'));});
+  });
+}
+var DB_RS=null;
+window.addEventListener('resize',function(){
+  if(!document.getElementById('dashPanel').classList.contains('on')) return;
+  clearTimeout(DB_RS); DB_RS=setTimeout(function(){dbDrawMonthly();dbDrawHeat();},150);
+});
+
+
 function switchTab(tab, el){
   document.querySelectorAll('.bnav-item').forEach(function(b){b.classList.remove('on');});
   if(el) el.classList.add('on');
@@ -2587,7 +3025,9 @@ function switchTab(tab, el){
   document.getElementById('searchPanel').classList.toggle('on', isSearch);
   document.getElementById('statsPanel').classList.toggle('on', tab==='stats');
   document.getElementById('custPanel').classList.toggle('on', tab==='customer');
+  document.getElementById('dashPanel').classList.toggle('on', tab==='dashboard');
   if(tab==='stats') renderStats();
+  if(tab==='dashboard') renderDash();
   if(tab==='customer') renderCustomer();
   if(isSearch) go();
 }
